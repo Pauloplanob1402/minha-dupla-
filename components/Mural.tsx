@@ -7,10 +7,10 @@ import { useAnonAuth } from '@/lib/supabase/useAnonAuth'
 import type { Intention } from '@/lib/types'
 
 const CHOICE_EMOJI: Record<string, string> = {
-  jogar: '🎮',
-  estudar: '📚',
-  projeto: '💡',
-  silencio: '🤫',
+  jogar: '🏙️',
+  estudar: '🌱',
+  projeto: '🔄',
+  silencio: '🤝',
 }
 
 function timeAgo(iso: string) {
@@ -25,7 +25,7 @@ function timeAgo(iso: string) {
 
 // Só considera "ao vivo" pedidos postados nas últimas 2 horas — sem isso,
 // um post de teste feito ontem continuaria aparecendo pra sempre no mural.
-const MURAL_FRESHNESS_HOURS = 2
+const MURAL_FRESHNESS_HOURS = 24 * 7
 
 export default function Mural() {
   const { userId } = useAnonAuth()
@@ -132,7 +132,7 @@ export default function Mural() {
       .single()
 
     if (!myProfile?.display_name || myProfile.display_name === 'Visitante') {
-      const typedName = window.prompt('Antes de topar, como você quer ser chamado?')
+      const typedName = window.prompt('Antes de conversar, como você quer ser chamado?')
       if (typedName && typedName.trim()) {
         await supabase.from('profiles').update({ display_name: typedName.trim() }).eq('id', userId)
       }
@@ -174,12 +174,12 @@ export default function Mural() {
     await supabase.rpc('add_vibe_points', {
       p_user_id: userId,
       p_amount: 20,
-      p_reason: 'Topou uma dupla no mural',
+      p_reason: 'Disse eu também no mural',
     })
     await supabase.rpc('add_vibe_points', {
       p_user_id: intention.user_id,
       p_amount: 20,
-      p_reason: 'Dupla formada a partir do seu pedido',
+      p_reason: 'Conexão formada a partir da sua situação',
     })
 
     // 4. Se algum dos dois foi indicado por alguém (Modo Cupido) e essa é
@@ -229,14 +229,14 @@ export default function Mural() {
       <div className="flex items-center justify-between mb-4">
         <h2 className="font-display font-bold text-lg text-white flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-emerald animate-pulse-ring" />
-          Pedidos ao vivo
+          Situações agora
         </h2>
         <button
           type="button"
           onClick={() => setShowForm((v) => !v)}
           className="shrink-0 text-xs font-semibold text-white bg-violet/20 hover:bg-violet/30 border border-violet/50 rounded-full px-4 py-2 transition-colors"
         >
-          {showForm ? '✕ Cancelar' : '+ Postar meu pedido'}
+          {showForm ? '✕ Cancelar' : '+ Contar minha situação'}
         </button>
       </div>
 
@@ -250,10 +250,10 @@ export default function Mural() {
             onChange={(e) => setFormChoice(e.target.value as typeof formChoice)}
             className="bg-surface2 border border-white/10 rounded-lg px-3 py-2 text-sm text-white shrink-0"
           >
-            <option value="jogar">🎮 Jogar</option>
-            <option value="estudar">📚 Estudar</option>
-            <option value="projeto">💡 Projeto</option>
-            <option value="silencio">🤫 Sala Silenciosa</option>
+            <option value="jogar">🏙️ Mudei de cidade</option>
+            <option value="estudar">🌱 Recomeçando</option>
+            <option value="projeto">🔄 Nova fase</option>
+            <option value="silencio">🤝 Quero companhia</option>
           </select>
           <input
             value={formName}
@@ -264,7 +264,7 @@ export default function Mural() {
           <input
             value={formMessage}
             onChange={(e) => setFormMessage(e.target.value)}
-            placeholder="O que você quer fazer agora?"
+            placeholder="Ex.: mudei de cidade e ainda não tenho com quem sair..."
             className="flex-1 bg-surface2 border border-white/10 rounded-lg px-3 py-2 text-sm text-white"
           />
           <button
@@ -280,7 +280,7 @@ export default function Mural() {
       <div className="flex flex-col gap-3">
         {items.length === 0 && (
           <p className="text-sm text-zinc-500 bg-surface border border-white/10 rounded-xl px-4 py-6 text-center">
-            Nenhum pedido aberto agora. Seja o primeiro a postar o que quer fazer hoje.
+            Nenhuma situação aberta agora. Seja o primeiro a contar a sua em uma frase. Exemplo: “Mudei de cidade há 3 meses e no fim de semana não tenho com quem sair.”
           </p>
         )}
 
@@ -317,7 +317,7 @@ export default function Mural() {
                     : 'text-violet border-violet/40 hover:bg-violet/10'
                 } ${isConnecting || isConnected ? 'opacity-70 cursor-not-allowed' : ''}`}
               >
-                {isConnected ? 'Sala aberta ✅' : isConnecting ? 'Conectando...' : 'Topar Dupla'}
+                {isConnected ? 'Sala aberta ✅' : isConnecting ? 'Conectando...' : 'Eu também — quero conversar'}
               </button>
             </div>
           )

@@ -15,9 +15,9 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'DUOS — Encontre sua dupla para hoje',
+  title: 'Alguém Como Eu — Você não é o único',
   description:
-    'Nunca faça nada sozinho. Conecte-se com 1 pessoa agora para jogar, estudar ou criar algo juntos.',
+    'Encontre alguém vivendo a mesma situação. Diga eu também e converse só com aceite dos dois.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

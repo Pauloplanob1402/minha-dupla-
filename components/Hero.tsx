@@ -5,13 +5,13 @@ import { useLiveCount } from '@/lib/supabase/useLiveCount'
 import type { IntentChoice } from '@/lib/types'
 
 const CHOICES: { choice: IntentChoice; label: string; ctaLabel: string; emoji: string; title: string }[] = [
-  { choice: 'jogar', label: 'uma partida', ctaLabel: 'uma partida', emoji: '🎮', title: 'Jogar uma partida' },
-  { choice: 'estudar', label: 'pra estudar', ctaLabel: 'pra estudar', emoji: '📚', title: 'Estudar / Focar' },
-  { choice: 'projeto', label: 'pra criar um projeto', ctaLabel: 'pra criar um projeto', emoji: '💡', title: 'Criar um Projeto' },
-  { choice: 'silencio', label: 'em silêncio', ctaLabel: 'em silêncio', emoji: '🤫', title: 'Sala Silenciosa (só foco)' },
+  { choice: 'jogar', label: 'cidade nova', ctaLabel: 'na cidade nova', emoji: '🏙️', title: 'Mudei de cidade' },
+  { choice: 'estudar', label: 'recomeço', ctaLabel: 'no recomeço', emoji: '🌱', title: 'Estou recomeçando' },
+  { choice: 'projeto', label: 'nova fase', ctaLabel: 'na nova fase', emoji: '🔄', title: 'Nova fase da vida' },
+  { choice: 'silencio', label: 'companhia', ctaLabel: 'para companhia', emoji: '🤝', title: 'Quero companhia' },
 ]
 
-const DEFAULT_CTA = 'Conectar com Minha Dupla Agora'
+const DEFAULT_CTA = 'Encontrar alguém como eu'
 
 export default function Hero({ onSelect }: { onSelect?: (choice: IntentChoice | null) => void }) {
   const [active, setActive] = useState<IntentChoice | null>(null)
@@ -37,7 +37,7 @@ export default function Hero({ onSelect }: { onSelect?: (choice: IntentChoice | 
   }
 
   const ctaText = active
-    ? `Conectar agora ${CHOICES.find((c) => c.choice === active)?.ctaLabel}`
+    ? `Encontrar alguém ${CHOICES.find((c) => c.choice === active)?.ctaLabel}`
     : DEFAULT_CTA
 
   return (
@@ -53,21 +53,21 @@ export default function Hero({ onSelect }: { onSelect?: (choice: IntentChoice | 
               {liveCount === null
                 ? 'Carregando...'
                 : liveCount === 0
-                ? 'Você é um dos primeiros por aqui — chama alguém pra topar'
+                ? 'Você é um dos primeiros por aqui — conte sua situação'
                 : liveCount < 5
-                ? 'Fase Beta — seja um dos pioneiros a testar o DUOS hoje'
-                : `${liveCount} pessoas buscando dupla agora`}
+                ? 'Fase inicial — seja um dos primeiros a testar'
+                : `${liveCount} pessoas por aqui agora`}
             </span>
           </div>
 
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl leading-[1.08] tracking-tight text-white">
-            Nunca faça nada sozinho.
+            Você não é o único.
             <br />
-            <span className="gradient-text">Encontre sua dupla</span> para hoje.
+            <span className="gradient-text">Alguém como eu</span> existe.
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-zinc-400 max-w-md mx-auto lg:mx-0">
-            Conecte-se com 1 pessoa agora para jogar, estudar ou tirar um projeto do papel — juntos.
+            Encontre alguém vivendo a mesma situação. Diga “eu também” e converse só com aceite dos dois.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start gap-3">
@@ -80,7 +80,7 @@ export default function Hero({ onSelect }: { onSelect?: (choice: IntentChoice | 
               {searching ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                  <span>Buscando sua dupla ideal...</span>
+                  <span>Procurando situações parecidas...</span>
                 </>
               ) : (
                 <>
@@ -89,15 +89,15 @@ export default function Hero({ onSelect }: { onSelect?: (choice: IntentChoice | 
               )}
             </button>
             <a
-              href="#recompensas"
+              href="#mural"
               className="flex items-center justify-center gap-2 text-zinc-300 font-medium px-7 py-4 rounded-2xl border border-white/10 hover:border-white/25 hover:text-white transition-colors"
             >
-              Ver recompensas
+              Ver situações
             </a>
           </div>
 
           <p className="mt-4 text-xs text-zinc-500">
-            Sem taxa. Sem compromisso de câmera. Cancele a dupla quando quiser.
+            Maiores de 18 anos. Conversa privada só com aceite dos dois, com bloqueio e denúncia.
           </p>
         </div>
 
@@ -105,7 +105,7 @@ export default function Hero({ onSelect }: { onSelect?: (choice: IntentChoice | 
           <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-violet/20 via-transparent to-pink/20 blur-2xl -z-10" />
           <div className="bg-surface border border-white/10 rounded-3xl p-5 sm:p-7 shadow-2xl shadow-black/50">
             <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-4">
-              Escolha 1 e comece agora
+              O que você está vivendo?
             </p>
 
             <div className="grid grid-cols-2 gap-3 mb-5">
@@ -128,12 +128,12 @@ export default function Hero({ onSelect }: { onSelect?: (choice: IntentChoice | 
               <span>
                 {active
                   ? {
-                      jogar: 'Achamos 3 pessoas online agora pra um co-op rápido 🎮',
-                      estudar: 'Tem gente estudando pra prova agora — bora focar junto 📚',
-                      projeto: 'Encontramos gente com ideias parecidas pra trocar figurinha 💡',
-                      silencio: 'Sala sem papo — só presença e foco, do seu lado 🤫',
+                      jogar: 'Mudou de cidade? Conte em uma frase e veja quem vive o mesmo 🏙️',
+                      estudar: 'Recomeçar pesa menos com quem entende 🌱',
+                      projeto: 'Nova fase, gente nova na mesma fase 🔄',
+                      silencio: 'Companhia sem pressão, no seu ritmo 🤝',
                     }[active]
-                  : 'Escolhe um card pra ver sua dupla mais próxima ✨'}
+                  : 'Escolha uma situação para começar ✨'}
               </span>
               <span className="text-zinc-500 shrink-0 ml-3">→</span>
             </div>
