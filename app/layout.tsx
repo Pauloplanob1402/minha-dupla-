@@ -15,7 +15,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Alguém Como Eu — O que você está vivendo, alguém também está',
+  title: 'Alguém Como Eu — Você não é o único',
   description:
     'Conte em uma frase, sem mostrar seu nome. Converse só com aceite dos dois.',
 }

@@ -1,4 +1,3 @@
-import TopBanner from '@/components/TopBanner'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import AuthEmail from '@/components/AuthEmail'
@@ -15,14 +14,13 @@ export default function Home() {
     <>
       <ReferralTracker />
       <RoomRedirector />
-      <TopBanner />
       <Header />
       <Hero />
-      <AtomicNetwork />
       <Mural />
+      <AtomicNetwork />
       <ShareInvite />
       <HowItWorks />
-      <div className="px-6 pb-10">
+      <div className="mx-auto max-w-[780px] px-5 pb-10">
         <AuthEmail />
       </div>
       <Footer />

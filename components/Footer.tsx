@@ -1,8 +1,8 @@
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-white/5">
-      <div className="max-w-3xl mx-auto px-6 py-8 flex flex-col items-center gap-3 text-center">
-        <div className="flex items-center gap-5 text-xs text-zinc-500">
+    <footer className="relative z-10 border-t border-[#2a303b]">
+      <div className="mx-auto max-w-[780px] px-5 py-8 flex flex-col items-start gap-3 text-left">
+        <div className="flex items-start gap-5 text-xs text-zinc-500">
           <a href="/termos" className="hover:text-zinc-300 transition-colors">
             Termos de Uso
           </a>

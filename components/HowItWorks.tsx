@@ -21,15 +21,15 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section className="relative z-10 max-w-5xl mx-auto px-6 py-14 border-t border-white/5">
-      <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white text-center mb-10">
+    <section className="relative z-10 mx-auto max-w-[780px] px-5 py-10 border-t border-[#2a303b]">
+      <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white text-left mb-10">
         Como funciona?
       </h2>
 
       <div className="grid sm:grid-cols-3 gap-6">
         {STEPS.map((step) => (
-          <div key={step.title} className="text-center">
-            <div className={`w-12 h-12 mx-auto rounded-2xl ${step.bg} flex items-center justify-center text-xl mb-3`}>
+          <div key={step.title} className="text-left">
+            <div className={`w-12 h-12 mx-auto rounded-2xl ${step.bg} flex items-stretch justify-start text-xl mb-3`}>
               {step.emoji}
             </div>
             <h3 className="font-display font-bold text-white mb-1">{step.title}</h3>

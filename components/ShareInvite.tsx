@@ -44,38 +44,38 @@ export default function ShareInvite() {
   }
 
   return (
-    <section id="lembrou" className="px-6 pb-14">
-      <div className="mx-auto max-w-3xl rounded-3xl border border-white/10 bg-white/[0.04] p-6 text-center sm:p-8">
+    <section id="lembrou" className="mx-auto max-w-[780px] px-5 pb-10">
+      <div className="rounded-[22px] border border-[#2a303b] bg-[#171b22] p-5 sm:p-[22px]">
         <p className="text-sm font-semibold uppercase tracking-wide text-white/50">
           Uma pessoa certa vale mais que mil cliques
         </p>
         <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
           Lembrou de alguém?
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-white/70">
+        <p className="mt-3 max-w-[650px] text-base leading-relaxed text-white/70">
           Manda só para essa pessoa, com a frase pronta. Sem nome, sem
           exposição e sem obrigação de responder. Só olhar já basta.
         </p>
 
-        <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="mt-6 flex flex-col items-stretch justify-start gap-3 sm:flex-row">
           <a
             href={whatsappHref()}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full rounded-full bg-emerald-500 px-6 py-3 text-base font-bold text-white transition hover:bg-emerald-400 sm:w-auto"
+            className="w-full rounded-full bg-[#ffb020] px-6 py-3 text-base font-bold text-[#111111] transition sm:w-auto"
           >
             Mandar no WhatsApp
           </a>
           <a
             href={emailHref()}
-            className="w-full rounded-full border border-white/20 px-6 py-3 text-base font-bold text-white transition hover:bg-white/10 sm:w-auto"
+            className="w-full rounded-full border border-[#394150] px-6 py-3 text-base font-bold text-white transition sm:w-auto"
           >
             Mandar por e-mail
           </a>
           <button
             type="button"
             onClick={copyInvite}
-            className="w-full rounded-full border border-white/20 px-6 py-3 text-base font-bold text-white transition hover:bg-white/10 sm:w-auto"
+            className="w-full rounded-full border border-[#394150] px-6 py-3 text-base font-bold text-white transition sm:w-auto"
           >
             {copied ? 'Frase copiada' : 'Copiar a frase'}
           </button>
