@@ -3,6 +3,7 @@ import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import AuthEmail from '@/components/AuthEmail'
 import Mural from '@/components/Mural'
+import ShareInvite from '@/components/ShareInvite'
 import HowItWorks from '@/components/HowItWorks'
 import Footer from '@/components/Footer'
 import ReferralTracker from '@/components/ReferralTracker'
@@ -17,6 +18,7 @@ export default function Home() {
       <Header />
       <Hero />
       <Mural />
+      <ShareInvite />
       <HowItWorks />
       <div className="px-6 pb-10">
         <AuthEmail />
