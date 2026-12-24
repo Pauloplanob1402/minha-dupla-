@@ -1,7 +1,10 @@
 # Alguém Como Eu
 
-Você não é o único. Encontre alguém vivendo a mesma situação, diga
-"eu também" e converse só com aceite dos dois.
+O que você está vivendo, alguém também está. Conte em uma frase,
+sem mostrar seu nome, e converse só com aceite dos dois.
+Sem rótulo de solidão e sem pedir para ninguém ser o primeiro:
+a primeira tela é leve, os exemplos são marcados como exemplo
+e a identidade só aparece na conversa, depois do aceite.
 
 Next.js + Tailwind no front, Supabase (Postgres + Auth + Realtime) no back.
 Engenharia reaproveitada do DUOS: mural ao vivo, pareamento, sala privada
