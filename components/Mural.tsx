@@ -26,6 +26,7 @@ function timeAgo(iso: string) {
 // Só considera "ao vivo" pedidos postados nas últimas 2 horas — sem isso,
 // um post de teste feito ontem continuaria aparecendo pra sempre no mural.
 const MURAL_FRESHNESS_HOURS = 24 * 7
+const PAGE_SIZE = 10
 
 export default function Mural() {
   const { userId } = useAnonAuth()
@@ -40,6 +41,11 @@ export default function Mural() {
   const [posting, setPosting] = useState(false)
   const [showForm, setShowForm] = useState(false)
   const blockedIdsRef = useRef<Set<string>>(new Set())
+  const [hasMore, setHasMore] = useState(true)
+  const [loadingMore, setLoadingMore] = useState(false)
+  const offsetRef = useRef(0)
+  const loadingRef = useRef(false)
+  const sentinelRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     if (!userId) return
@@ -63,14 +69,16 @@ export default function Mural() {
         .eq('status', 'open')
         .gte('created_at', freshSince)
         .order('created_at', { ascending: false })
-        .limit(20)
+        .range(0, PAGE_SIZE - 1)
 
       if (error) {
         console.error('Erro ao carregar mural:', error.message)
         return
       }
       if (data) {
-        setItems((data as Intention[]).filter((i) => !blockedSet.has(i.user_id)).slice(0, 10))
+        offsetRef.current = data.length
+        setHasMore(data.length === PAGE_SIZE)
+        setItems((data as Intention[]).filter((i) => !blockedSet.has(i.user_id)))
       }
     }
 
@@ -86,7 +94,7 @@ export default function Mural() {
         (payload) => {
           const newItem = payload.new as Intention
           if (blockedIdsRef.current.has(newItem.user_id)) return
-          setItems((prev) => [newItem, ...prev].slice(0, 10))
+          setItems((prev) => (prev.some((i) => i.id === newItem.id) ? prev : [newItem, ...prev]))
         }
       )
       .on(
@@ -105,6 +113,46 @@ export default function Mural() {
       supabase.removeChannel(channel)
     }
   }, [userId])
+
+  async function loadMore() {
+    if (!userId || loadingRef.current || !hasMore) return
+    loadingRef.current = true
+    setLoadingMore(true)
+    const supabase = createClient()
+    const freshSince = new Date(Date.now() - MURAL_FRESHNESS_HOURS * 60 * 60 * 1000).toISOString()
+    const from = offsetRef.current
+    const { data, error } = await supabase
+      .from('intentions')
+      .select('*')
+      .eq('status', 'open')
+      .gte('created_at', freshSince)
+      .order('created_at', { ascending: false })
+      .range(from, from + PAGE_SIZE - 1)
+    if (!error && data) {
+      offsetRef.current = from + data.length
+      setHasMore(data.length === PAGE_SIZE)
+      const fresh = (data as Intention[]).filter((i) => !blockedIdsRef.current.has(i.user_id))
+      setItems((prev) => {
+        const seen = new Set(prev.map((i) => i.id))
+        return [...prev, ...fresh.filter((i) => !seen.has(i.id))]
+      })
+    }
+    loadingRef.current = false
+    setLoadingMore(false)
+  }
+
+  // Feed infinito: quando o fim da lista aparece na tela, busca a próxima página.
+  useEffect(() => {
+    const el = sentinelRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      (entries) => { if (entries[0]?.isIntersecting) loadMore() },
+      { rootMargin: '400px' }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId, hasMore, items.length])
 
   // Remove da tela pedidos que "envelheceram" além do limite de frescor,
   // caso a aba fique aberta por muito tempo sem refresh.
@@ -291,6 +339,20 @@ export default function Mural() {
           )
         })}
       </div>
+
+      {items.length > 0 && (
+        <div ref={sentinelRef} className="py-6 text-center">
+          {loadingMore ? (
+            <p className="text-xs text-zinc-500">Buscando mais situações…</p>
+          ) : hasMore ? (
+            <button type="button" onClick={loadMore} className="text-xs font-semibold text-zinc-400 hover:text-white border border-white/10 rounded-full px-4 py-2 transition-colors">
+              Ver mais situações
+            </button>
+          ) : (
+            <p className="text-xs text-zinc-600">Você chegou ao fim por agora. Novas frases aparecem aqui.</p>
+          )}
+        </div>
+      )}
 
       {toast && (
         <div className="fixed bottom-5 left-1/2 -translate-x-1/2 bg-surface border border-emerald/30 text-sm text-white px-5 py-3 rounded-full shadow-2xl shadow-black/50 z-50 flex items-center gap-2">
