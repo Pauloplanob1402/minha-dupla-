@@ -1,14 +1,13 @@
 'use client'
 
 import { useState } from 'react'
-import { useLiveCount } from '@/lib/supabase/useLiveCount'
 import type { IntentChoice } from '@/lib/types'
 
 const CHOICES: { choice: IntentChoice; label: string; ctaLabel: string; emoji: string; title: string }[] = [
   { choice: 'jogar', label: 'cidade nova', ctaLabel: 'na cidade nova', emoji: '🏙️', title: 'Mudei de cidade' },
   { choice: 'estudar', label: 'recomeço', ctaLabel: 'no recomeço', emoji: '🌱', title: 'Estou recomeçando' },
   { choice: 'projeto', label: 'nova fase', ctaLabel: 'na nova fase', emoji: '🔄', title: 'Nova fase da vida' },
-  { choice: 'silencio', label: 'companhia', ctaLabel: 'para companhia', emoji: '🤝', title: 'Quero companhia' },
+  { choice: 'silencio', label: 'conversa', ctaLabel: 'para conversar', emoji: '🤝', title: 'Quero conversar' },
 ]
 
 const DEFAULT_CTA = 'Encontrar alguém como eu'
@@ -16,7 +15,6 @@ const DEFAULT_CTA = 'Encontrar alguém como eu'
 export default function Hero({ onSelect }: { onSelect?: (choice: IntentChoice | null) => void }) {
   const [active, setActive] = useState<IntentChoice | null>(null)
   const [searching, setSearching] = useState(false)
-  const liveCount = useLiveCount()
 
   function handleClick(choice: IntentChoice) {
     const next = active === choice ? null : choice
@@ -50,24 +48,18 @@ export default function Hero({ onSelect }: { onSelect?: (choice: IntentChoice | 
           <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1.5 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse-ring" />
             <span className="text-xs font-medium text-zinc-300">
-              {liveCount === null
-                ? 'Carregando...'
-                : liveCount === 0
-                ? 'Você é um dos primeiros por aqui — conte sua situação'
-                : liveCount < 5
-                ? 'Fase inicial — seja um dos primeiros a testar'
-                : `${liveCount} pessoas por aqui agora`}
+              Sem rótulo. Sem exposição.
             </span>
           </div>
 
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl leading-[1.08] tracking-tight text-white">
-            Você não é o único.
+            O que você está vivendo,
             <br />
-            <span className="gradient-text">Alguém como eu</span> existe.
+            <span className="gradient-text">alguém também está.</span>
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-zinc-400 max-w-md mx-auto lg:mx-0">
-            Encontre alguém vivendo a mesma situação. Diga “eu também” e converse só com aceite dos dois.
+            Conte em uma frase, sem mostrar seu nome. Se alguém se reconhecer, vocês conversam só com aceite dos dois.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start gap-3">
@@ -97,7 +89,7 @@ export default function Hero({ onSelect }: { onSelect?: (choice: IntentChoice | 
           </div>
 
           <p className="mt-4 text-xs text-zinc-500">
-            Maiores de 18 anos. Conversa privada só com aceite dos dois, com bloqueio e denúncia.
+            Maiores de 18 anos. Seu nome só aparece na conversa, depois do aceite dos dois. Bloqueio e denúncia sempre à mão.
           </p>
         </div>
 
@@ -131,7 +123,7 @@ export default function Hero({ onSelect }: { onSelect?: (choice: IntentChoice | 
                       jogar: 'Mudou de cidade? Conte em uma frase e veja quem vive o mesmo 🏙️',
                       estudar: 'Recomeçar pesa menos com quem entende 🌱',
                       projeto: 'Nova fase, gente nova na mesma fase 🔄',
-                      silencio: 'Companhia sem pressão, no seu ritmo 🤝',
+                      silencio: 'Uma conversa leve, sem pressão e no seu ritmo 🤝',
                     }[active]
                   : 'Escolha uma situação para começar ✨'}
               </span>
