@@ -37,7 +37,6 @@ export default function Mural() {
 
   const [formChoice, setFormChoice] = useState<'jogar' | 'estudar' | 'projeto' | 'silencio'>('jogar')
   const [formMessage, setFormMessage] = useState('')
-  const [formName, setFormName] = useState('')
   const [posting, setPosting] = useState(false)
   const [showForm, setShowForm] = useState(false)
   const blockedIdsRef = useRef<Set<string>>(new Set())
@@ -132,7 +131,7 @@ export default function Mural() {
       .single()
 
     if (!myProfile?.display_name || myProfile.display_name === 'Visitante') {
-      const typedName = window.prompt('Antes de conversar, como você quer ser chamado?')
+      const typedName = window.prompt('Vocês vão conversar. Como você quer ser chamado na sala?')
       if (typedName && typedName.trim()) {
         await supabase.from('profiles').update({ display_name: typedName.trim() }).eq('id', userId)
       }
@@ -164,7 +163,7 @@ export default function Mural() {
     setPosting(true)
 
     const supabase = createClient()
-    const trimmedName = formName.trim() || 'Visitante'
+    const trimmedName = 'Visitante'
 
     const { error } = await supabase.from('intentions').insert({
       user_id: userId,
@@ -173,13 +172,6 @@ export default function Mural() {
       display_name: trimmedName,
       city: null,
     })
-
-    // Salva o nome no perfil também, não só nesse pedido — é o que faz o
-    // nome aparecer certo depois, na sala e no card de conquista, em vez
-    // de sempre cair no "Visitante" padrão.
-    if (trimmedName !== 'Visitante') {
-      await supabase.from('profiles').update({ display_name: trimmedName }).eq('id', userId)
-    }
 
     if (error) {
       console.error('Erro ao postar intenção:', error.message)
@@ -202,7 +194,7 @@ export default function Mural() {
           onClick={() => setShowForm((v) => !v)}
           className="shrink-0 text-xs font-semibold text-white bg-violet/20 hover:bg-violet/30 border border-violet/50 rounded-full px-4 py-2 transition-colors"
         >
-          {showForm ? '✕ Cancelar' : '+ Contar minha situação'}
+          {showForm ? '✕ Cancelar' : '+ Deixar uma frase'}
         </button>
       </div>
 
@@ -219,18 +211,12 @@ export default function Mural() {
             <option value="jogar">🏙️ Mudei de cidade</option>
             <option value="estudar">🌱 Recomeçando</option>
             <option value="projeto">🔄 Nova fase</option>
-            <option value="silencio">🤝 Quero companhia</option>
+            <option value="silencio">🤝 Quero conversar</option>
           </select>
-          <input
-            value={formName}
-            onChange={(e) => setFormName(e.target.value)}
-            placeholder="Seu nome"
-            className="bg-surface2 border border-white/10 rounded-lg px-3 py-2 text-sm text-white w-full sm:w-32 shrink-0"
-          />
           <input
             value={formMessage}
             onChange={(e) => setFormMessage(e.target.value)}
-            placeholder="Ex.: mudei de cidade e ainda não tenho com quem sair..."
+            placeholder="Uma frase sobre o que você está vivendo..."
             className="flex-1 bg-surface2 border border-white/10 rounded-lg px-3 py-2 text-sm text-white"
           />
           <button
@@ -238,16 +224,33 @@ export default function Mural() {
             disabled={!userId || posting || !formMessage.trim()}
             className="cta-gradient text-white text-sm font-semibold rounded-lg px-4 py-2 shrink-0 disabled:opacity-50"
           >
-            {posting ? 'Postando...' : 'Postar'}
+            {posting ? 'Deixando...' : 'Deixar minha frase'}
           </button>
         </form>
+      )}
+      {showForm && (
+        <p className="text-xs text-zinc-500 mb-4">Sem nome aqui. O nome só aparece na conversa, se os dois aceitarem.</p>
       )}
 
       <div className="flex flex-col gap-3">
         {items.length === 0 && (
-          <p className="text-sm text-zinc-500 bg-surface border border-white/10 rounded-xl px-4 py-6 text-center">
-            Nenhuma situação aberta agora. Seja o primeiro a contar a sua em uma frase. Exemplo: “Mudei de cidade há 3 meses e no fim de semana não tenho com quem sair.”
-          </p>
+          <div className="bg-surface border border-white/10 rounded-xl px-4 py-6">
+            <p className="text-sm text-zinc-400 text-center mb-4">
+              Por enquanto, só exemplos de como uma frase pode ser. Você pode só olhar.
+            </p>
+            <div className="flex flex-col gap-2">
+              {[
+                'Mudei de cidade há 3 meses e ainda estou conhecendo o lugar.',
+                'Estou recomeçando e queria trocar ideia com quem também está.',
+                'Nova fase da vida por aqui. Alguém mais?',
+              ].map((example) => (
+                <p key={example} className="text-sm text-zinc-300 bg-surface2/60 border border-white/5 rounded-lg px-3 py-2.5">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Exemplo · </span>
+                  {example}
+                </p>
+              ))}
+            </div>
+          </div>
         )}
 
         {items.map((item) => {
@@ -264,8 +267,7 @@ export default function Mural() {
                 <span className="w-2 h-2 rounded-full bg-emerald shrink-0" />
                 <div className="min-w-0">
                   <p className="text-xs text-zinc-500 truncate">
-                    <span className="text-zinc-300 font-semibold">{item.display_name}</span>
-                    {item.city ? ` · ${item.city}` : ''} · {timeAgo(item.created_at)}
+                    Alguém em situação parecida · {timeAgo(item.created_at)}
                   </p>
                   <p className="text-sm text-white font-medium truncate">
                     "{item.message}" {CHOICE_EMOJI[item.choice]}

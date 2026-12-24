@@ -2,20 +2,20 @@ const STEPS = [
   {
     emoji: '💬',
     bg: 'bg-violet/15',
-    title: 'Conte sua situação',
-    text: 'Uma frase basta. Ex.: mudei de cidade e ainda não tenho com quem sair.',
+    title: 'Escolha uma situação',
+    text: 'Cidade nova, recomeço, nova fase. Você pode só olhar por enquanto.',
   },
   {
     emoji: '🤝',
     bg: 'bg-pink/15',
-    title: 'Alguém diz: eu também',
-    text: 'Quem vive o mesmo se reconhece na sua situação.',
+    title: 'Deixe uma frase, sem nome',
+    text: 'Exemplo: “Mudei de cidade há 3 meses.” Nada além disso aparece aqui.',
   },
   {
     emoji: '🔒',
     bg: 'bg-emerald/15',
-    title: 'Conversem com aceite dos dois',
-    text: 'Sala privada, com bloqueio e denúncia. Sem aceite, sem conversa.',
+    title: 'Conversem se os dois quiserem',
+    text: 'Só então o nome aparece, numa sala privada com bloqueio e denúncia.',
   },
 ]
 

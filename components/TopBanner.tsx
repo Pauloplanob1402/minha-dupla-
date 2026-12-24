@@ -4,8 +4,8 @@ export default function TopBanner() {
       <span className="inline-flex items-center gap-1.5">
         <span className="text-base">🤝</span>
         <span>
-          Você não é o único.{' '}
-          <strong>Alguém está vivendo a mesma situação que você.</strong>
+          Uma frase basta.{' '}
+          <strong>Sem rótulo, sem exposição.</strong>
         </span>
       </span>
     </div>
