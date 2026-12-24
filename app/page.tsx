@@ -16,11 +16,11 @@ export default function Home() {
       <TopBanner />
       <Header />
       <Hero />
+      <Mural />
+      <HowItWorks />
       <div className="px-6 pb-10">
         <AuthEmail />
       </div>
-      <Mural />
-      <HowItWorks />
       <Footer />
     </>
   )
