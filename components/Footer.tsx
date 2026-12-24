@@ -13,7 +13,7 @@ export default function Footer() {
         <p className="text-xs text-zinc-600">
           Uso exclusivo para maiores de 18 anos. Conexões 100% digitais.
         </p>
-        <p className="text-xs text-zinc-700">© 2026 DUOS</p>
+        <p className="text-xs text-zinc-700">© 2026 Alguém Como Eu</p>
       </div>
     </footer>
   )

@@ -1,21 +1,21 @@
 const STEPS = [
   {
-    emoji: '🎯',
+    emoji: '💬',
     bg: 'bg-violet/15',
-    title: 'Escolha o que quer fazer',
-    text: 'Selecione seu foco do dia em 1 clique.',
+    title: 'Conte sua situação',
+    text: 'Uma frase basta. Ex.: mudei de cidade e ainda não tenho com quem sair.',
   },
   {
-    emoji: '⚡',
+    emoji: '🤝',
     bg: 'bg-pink/15',
-    title: 'Entre na sala de 15 min',
-    text: 'Conexão instantânea de áudio ou chat com 1 pessoa.',
+    title: 'Alguém diz: eu também',
+    text: 'Quem vive o mesmo se reconhece na sua situação.',
   },
   {
-    emoji: '🚀',
+    emoji: '🔒',
     bg: 'bg-emerald/15',
-    title: 'Criem ou joguem juntos',
-    text: 'Façam a conexão valer a pena.',
+    title: 'Conversem com aceite dos dois',
+    text: 'Sala privada, com bloqueio e denúncia. Sem aceite, sem conversa.',
   },
 ]
 

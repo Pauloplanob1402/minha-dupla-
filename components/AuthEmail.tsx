@@ -70,7 +70,7 @@ export default function AuthEmail() {
         <p className="text-sm text-white font-medium">Te mandamos um link ✉️</p>
         <p className="text-xs text-zinc-500 mt-1">
           Abre o e-mail que enviamos pra <span className="text-zinc-300">{inputEmail}</span> e
-          clica no link pra confirmar. Seus pontos continuam salvos.
+          clica no link pra confirmar. Sua conversa continua salva.
         </p>
       </div>
     )
@@ -92,7 +92,7 @@ export default function AuthEmail() {
           disabled={sending}
           className="shrink-0 cta-gradient text-white text-sm font-semibold rounded-lg px-4 py-2 disabled:opacity-50"
         >
-          {sending ? 'Enviando...' : 'Salvar meus pontos'}
+          {sending ? 'Enviando...' : 'Salvar minha conta'}
         </button>
       </form>
       {errorMsg && <p className="text-xs text-red-400 mt-2 text-center">{errorMsg}</p>}
