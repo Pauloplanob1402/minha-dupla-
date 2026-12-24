@@ -233,16 +233,15 @@ export default function Mural() {
   }
 
   return (
-    <section id="mural" className="relative z-10 max-w-5xl mx-auto px-6 pb-16">
+    <section id="mural" className="relative z-10 mx-auto max-w-[780px] px-5 pb-10">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="font-display font-bold text-lg text-white flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald animate-pulse-ring" />
+        <h2 className="text-[13px] font-black uppercase tracking-wide text-[#ffb020]">
           Situações agora
         </h2>
         <button
           type="button"
           onClick={() => setShowForm((v) => !v)}
-          className="shrink-0 text-xs font-semibold text-white bg-violet/20 hover:bg-violet/30 border border-violet/50 rounded-full px-4 py-2 transition-colors"
+          className="shrink-0 rounded-full border border-[#394150] bg-[#0f1115] px-4 py-2.5 text-base font-bold text-white"
         >
           {showForm ? '✕ Cancelar' : '+ Deixar uma frase'}
         </button>
@@ -253,12 +252,12 @@ export default function Mural() {
       {showForm && (
         <form
           onSubmit={postIntention}
-          className="flex flex-col sm:flex-row gap-2 mb-4 bg-surface border border-white/10 rounded-xl p-3"
+          className="mb-4 flex flex-col gap-3 rounded-3xl border border-[#2a303b] bg-[#171b22] p-[22px]"
         >
           <select
             value={formChoice}
             onChange={(e) => setFormChoice(e.target.value as typeof formChoice)}
-            className="bg-surface2 border border-white/10 rounded-lg px-3 py-2 text-sm text-white shrink-0"
+            className="rounded-2xl border border-[#394150] bg-[#0f1115] px-4 py-4 text-lg text-white"
           >
             <option value="jogar">🏙️ Mudei de cidade</option>
             <option value="estudar">🌱 Recomeçando</option>
@@ -268,13 +267,13 @@ export default function Mural() {
           <input
             value={formMessage}
             onChange={(e) => setFormMessage(e.target.value)}
-            placeholder="Uma frase sobre o que você está vivendo..."
-            className="flex-1 bg-surface2 border border-white/10 rounded-lg px-3 py-2 text-sm text-white"
+            placeholder="Mudei de cidade e ainda não tenho com quem sair..."
+            className="w-full rounded-2xl border border-[#394150] bg-[#0f1115] px-4 py-4 text-xl text-white placeholder:text-zinc-500"
           />
           <button
             type="submit"
             disabled={!userId || posting || !formMessage.trim()}
-            className="cta-gradient text-white text-sm font-semibold rounded-lg px-4 py-2 shrink-0 disabled:opacity-50"
+            className="w-full rounded-2xl bg-[#ffb020] p-4 text-[19px] font-black text-[#111111] disabled:opacity-50"
           >
             {posting ? 'Deixando...' : 'Deixar minha frase'}
           </button>
@@ -284,21 +283,21 @@ export default function Mural() {
         <p className="text-xs text-zinc-500 mb-4">Sem nome aqui. O nome só aparece na conversa, se os dois aceitarem.</p>
       )}
 
-      <div className="flex flex-col gap-3">
+      <div className="grid gap-4">
         {items.length === 0 && (
-          <div className="bg-surface border border-white/10 rounded-xl px-4 py-6">
-            <p className="text-sm text-zinc-400 text-center mb-4">
+          <div>
+            <p className="mb-4 text-base text-zinc-400">
               Por enquanto, só exemplos de como uma frase pode ser. Você pode só olhar.
             </p>
-            <div className="flex flex-col gap-2">
+            <div className="grid gap-4">
               {[
                 { choice: 'jogar' as const, text: 'Mudei de cidade há 3 meses e ainda estou conhecendo o lugar.' },
                 { choice: 'estudar' as const, text: 'Estou recomeçando e queria trocar ideia com quem também está.' },
                 { choice: 'projeto' as const, text: 'Nova fase da vida por aqui. Alguém mais?' },
               ].map((example) => (
-                <div key={example.text} className="flex items-center justify-between gap-3 bg-surface2/60 border border-white/5 rounded-lg px-3 py-2.5">
-                  <p className="text-sm text-zinc-300">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Exemplo · </span>
+                <div key={example.text} className="rounded-[22px] border border-[#2a303b] bg-[#171b22] p-5">
+                  <p className="text-[19px] leading-[1.45] text-[#d7dee8]">
+                    <span className="mb-2 block text-[13px] font-black uppercase tracking-wide text-[#ffb020]">Exemplo</span>
                     {example.text}
                   </p>
                   <button
@@ -310,14 +309,14 @@ export default function Mural() {
                       setToast('Frase pronta. Ajuste do seu jeito e deixe sem nome.')
                       window.setTimeout(() => setToast(null), 5000)
                     }}
-                    className="shrink-0 text-xs font-semibold text-violet border border-violet/40 hover:bg-violet/10 rounded-full px-3.5 py-2 transition-colors"
+                    className="mt-4 rounded-full bg-[#ffb020] px-4 py-2.5 text-base font-extrabold text-[#111111]"
                   >
                     Eu também
                   </button>
                 </div>
               ))}
             </div>
-            <p className="text-xs text-zinc-500 text-center mt-4">
+            <p className="mt-4 text-sm text-zinc-500">
               Exemplo não é pessoa de verdade. Tocar em “Eu também” só prepara a sua frase.
             </p>
           </div>
@@ -329,17 +328,16 @@ export default function Mural() {
           return (
             <div
               key={item.id}
-              className={`flex items-center justify-between gap-3 bg-surface border rounded-xl px-4 py-3.5 transition-all ${
-                isConnected ? 'ring-1 ring-emerald/40 border-white/10' : 'border-white/10'
+              className={`rounded-[22px] border bg-[#171b22] p-5 transition-all ${
+                isConnected ? 'border-[#ffb020]' : 'border-[#2a303b]'
               }`}
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="w-2 h-2 rounded-full bg-emerald shrink-0" />
+              <div className="min-w-0">
                 <div className="min-w-0">
-                  <p className="text-xs text-zinc-500 truncate">
+                  <p className="mb-2 text-[13px] font-black uppercase tracking-wide text-[#ffb020]">
                     Alguém em situação parecida · {timeAgo(item.created_at)}
                   </p>
-                  <p className="text-sm text-white font-medium truncate">
+                  <p className="break-words text-[26px] font-extrabold leading-[1.2] text-white">
                     "{item.message}" {CHOICE_EMOJI[item.choice]}
                   </p>
                 </div>
@@ -349,13 +347,13 @@ export default function Mural() {
                 type="button"
                 disabled={isConnecting || isConnected || !userId}
                 onClick={() => toparDupla(item)}
-                className={`shrink-0 text-xs font-semibold rounded-full px-3.5 py-2 transition-colors border ${
+                className={`mt-4 rounded-full px-4 py-2.5 text-base font-extrabold transition-colors border ${
                   isConnected
-                    ? 'text-emerald border-emerald/40 bg-emerald/10'
-                    : 'text-violet border-violet/40 hover:bg-violet/10'
+                    ? 'border-[#ffb020] bg-[#ffb020] text-[#111111]'
+                    : 'border-[#ffb020] bg-[#ffb020] text-[#111111]'
                 } ${isConnecting || isConnected ? 'opacity-70 cursor-not-allowed' : ''}`}
               >
-                {isConnected ? 'Sala aberta ✅' : isConnecting ? 'Conectando...' : 'Eu também — quero conversar'}
+                {isConnected ? 'Sala aberta' : isConnecting ? 'Conectando...' : 'Eu também'}
               </button>
             </div>
           )
@@ -367,7 +365,7 @@ export default function Mural() {
           {loadingMore ? (
             <p className="text-xs text-zinc-500">Buscando mais situações…</p>
           ) : hasMore ? (
-            <button type="button" onClick={loadMore} className="text-xs font-semibold text-zinc-400 hover:text-white border border-white/10 rounded-full px-4 py-2 transition-colors">
+            <button type="button" onClick={loadMore} className="rounded-full border border-[#394150] bg-[#0f1115] px-4 py-2.5 text-base font-bold text-white">
               Ver mais situações
             </button>
           ) : (

@@ -8,13 +8,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        base: '#0B0B0E',
-        surface: '#151519',
-        surface2: '#1C1C22',
-        violet: '#8B5CF6',
-        pink: '#EC4899',
+        base: '#0F1115',
+        surface: '#171B22',
+        surface2: '#0F1115',
+        violet: '#FFB020',
+        pink: '#FFB020',
         emerald: '#10B981',
-        amber: '#F59E0B',
+        amber: '#FFB020',
       },
       fontFamily: {
         display: ['var(--font-jakarta)', 'sans-serif'],
@@ -22,7 +22,7 @@ const config: Config = {
       },
       keyframes: {
         'pulse-ring': {
-          '0%': { boxShadow: '0 0 0 0 rgba(236,72,153,0.45)' },
+          '0%': { boxShadow: '0 0 0 0 rgba(255,176,32,0.45)' },
           '70%': { boxShadow: '0 0 0 10px rgba(236,72,153,0)' },
           '100%': { boxShadow: '0 0 0 0 rgba(236,72,153,0)' },
         },

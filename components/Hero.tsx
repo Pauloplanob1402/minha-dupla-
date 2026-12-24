@@ -39,98 +39,42 @@ export default function Hero({ onSelect }: { onSelect?: (choice: IntentChoice | 
     : DEFAULT_CTA
 
   return (
-    <section className="relative z-10 max-w-6xl mx-auto px-6 pt-8 pb-16">
-      <div className="absolute -top-10 left-1/4 w-[420px] h-[420px] glow-purple rounded-full blur-3xl -z-10" />
-      <div className="absolute top-32 right-0 w-[360px] h-[360px] glow-pink rounded-full blur-3xl -z-10" />
+    <section className="relative z-10 mx-auto max-w-[780px] px-5 pb-2 pt-4">
+      <h1 className="text-[clamp(38px,7vw,68px)] font-extrabold leading-[1.02] tracking-tight text-[#f5f7fa]">
+        Você não é o único.
+      </h1>
+      <p className="mt-3 max-w-[650px] text-xl leading-[1.45] text-[#c9d1d9]">
+        Encontre alguém vivendo a mesma situação. Diga “eu também” e converse só com aceite dos dois.
+      </p>
+      <p className="mt-3 text-sm text-zinc-500">
+        Começamos pequeno, de propósito: a primeira roda é de quem mudou de cidade. Sem rótulo, sem exposição.
+      </p>
 
-      <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div className="text-center lg:text-left">
-          <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1.5 mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse-ring" />
-            <span className="text-xs font-medium text-zinc-300">
-              Primeira roda: quem mudou de cidade · Sem rótulo
-            </span>
-          </div>
-
-          <h1 className="font-display font-extrabold text-4xl sm:text-5xl leading-[1.08] tracking-tight text-white">
-            O que você está vivendo,
-            <br />
-            <span className="gradient-text">alguém também está.</span>
-          </h1>
-
-          <p className="mt-5 text-base sm:text-lg text-zinc-400 max-w-md mx-auto lg:mx-0">
-            Começamos pequeno, de propósito: uma situação só, duas pessoas bastam. Conte em uma frase, sem mostrar seu nome. Se alguém se reconhecer, vocês conversam só com aceite dos dois.
-          </p>
-
-          <div className="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start gap-3">
+      <div className="my-6 rounded-3xl border border-[#2a303b] bg-[#171b22] p-[22px]">
+        <p className="mb-3 text-lg font-extrabold text-white">O que você está vivendo?</p>
+        <div className="mb-4 flex flex-wrap gap-2">
+          {CHOICES.map((c) => (
             <button
+              key={c.choice}
               type="button"
-              onClick={handleMainCta}
-              disabled={searching}
-              className="cta-gradient hover:scale-105 transition-transform flex items-center justify-center gap-2 text-white font-bold text-base px-7 py-4 rounded-2xl ring-1 ring-white/10 disabled:opacity-90"
+              onClick={() => handleClick(c.choice)}
+              className={`intent-card rounded-full border border-[#394150] bg-[#0f1115] px-4 py-2.5 text-base font-bold text-white ${active === c.choice ? 'active' : ''}`}
             >
-              {searching ? (
-                <>
-                  <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                  <span>Procurando situações parecidas...</span>
-                </>
-              ) : (
-                <>
-                  ⚡ <span>{ctaText}</span>
-                </>
-              )}
+              {c.title}
             </button>
-            <a
-              href="#mural"
-              className="flex items-center justify-center gap-2 text-zinc-300 font-medium px-7 py-4 rounded-2xl border border-white/10 hover:border-white/25 hover:text-white transition-colors"
-            >
-              Ver situações
-            </a>
-          </div>
-
-          <p className="mt-4 text-xs text-zinc-500">
-            Maiores de 18 anos. Seu nome só aparece na conversa, depois do aceite dos dois. Bloqueio e denúncia sempre à mão.
-          </p>
+          ))}
         </div>
-
-        <div className="relative">
-          <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-violet/20 via-transparent to-pink/20 blur-2xl -z-10" />
-          <div className="bg-surface border border-white/10 rounded-3xl p-5 sm:p-7 shadow-2xl shadow-black/50">
-            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-4">
-              O que você está vivendo?
-            </p>
-
-            <div className="grid grid-cols-2 gap-3 mb-5">
-              {CHOICES.map((c) => (
-                <button
-                  key={c.choice}
-                  type="button"
-                  onClick={() => handleClick(c.choice)}
-                  className={`intent-card relative flex sm:flex-col items-center gap-3 sm:gap-2 bg-surface2 border border-white/10 rounded-2xl p-4 sm:py-6 text-left sm:text-center ${
-                    active === c.choice ? 'active' : ''
-                  }`}
-                >
-                  <span className="text-2xl sm:text-3xl">{c.emoji}</span>
-                  <span className="text-sm font-semibold text-white">{c.title}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="flex items-center justify-between bg-surface2/60 border border-white/5 rounded-xl px-4 py-3 text-sm text-zinc-400">
-              <span>
-                {active
-                  ? {
-                      jogar: 'Mudou de cidade? Conte em uma frase e veja quem vive o mesmo 🏙️',
-                      estudar: 'Recomeçar pesa menos com quem entende 🌱',
-                      projeto: 'Nova fase, gente nova na mesma fase 🔄',
-                      silencio: 'Uma conversa leve, sem pressão e no seu ritmo 🤝',
-                    }[active]
-                  : 'Escolha uma situação para começar ✨'}
-              </span>
-              <span className="text-zinc-500 shrink-0 ml-3">→</span>
-            </div>
-          </div>
-        </div>
+        <button
+          type="button"
+          onClick={handleMainCta}
+          disabled={searching}
+          className="w-full rounded-2xl bg-[#ffb020] p-4 text-[19px] font-black text-[#111111] disabled:opacity-90"
+        >
+          {searching ? 'Procurando situações parecidas...' : ctaText}
+        </button>
+        <p className="mt-3 text-sm text-zinc-500">
+          Maiores de 18 anos. Seu nome só aparece na conversa, depois do aceite dos dois. Bloqueio e denúncia sempre à mão.
+        </p>
       </div>
     </section>
   )

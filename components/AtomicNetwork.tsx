@@ -25,29 +25,29 @@ export default function AtomicNetwork() {
   const whatsappHref = `https://wa.me/?text=${encodeURIComponent(inviteText())}`
 
   return (
-    <section className="relative z-10 max-w-5xl mx-auto px-6 pb-14">
-      <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
-        <p className="text-sm font-semibold uppercase tracking-wide text-white/50 text-center">
+    <section className="relative z-10 mx-auto max-w-[780px] px-5 pb-10">
+      <div className="rounded-[22px] border border-[#2a303b] bg-[#171b22] p-5 sm:p-[22px]">
+        <p className="text-sm font-semibold uppercase tracking-wide text-white/50 text-left">
           Começamos pequeno, de propósito
         </p>
-        <h2 className="mt-3 text-2xl sm:text-3xl font-bold text-white text-center">
+        <h2 className="mt-3 text-2xl sm:text-3xl font-bold text-white text-left">
           A primeira roda é de quem mudou de cidade.
         </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-white/70 text-center">
+        <p className="mt-3 max-w-[650px] text-base leading-relaxed text-white/70 text-left">
           Rede grande e vazia não conecta ninguém. Por isso começamos com uma
           situação só: pouca gente, mas vivendo a mesma coisa. Duas pessoas
           bastam para a primeira conversa acontecer.
         </p>
 
-        <div className="mt-8 grid sm:grid-cols-3 gap-4 text-center">
-          <div className="rounded-2xl border border-white/10 bg-surface2/60 px-4 py-5">
+        <div className="mt-8 grid sm:grid-cols-3 gap-4 text-left">
+          <div className="rounded-2xl border border-[#2a303b] bg-[#0f1115] px-4 py-5">
             <p className="text-2xl mb-2">🏙️</p>
             <h3 className="font-bold text-white mb-1">Uma situação só</h3>
             <p className="text-sm text-zinc-400">
               Cidade nova primeiro. As outras rodas abrem depois, uma por vez.
             </p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-surface2/60 px-4 py-5">
+          <div className="rounded-2xl border border-[#2a303b] bg-[#0f1115] px-4 py-5">
             <p className="text-2xl mb-2">🤝</p>
             <h3 className="font-bold text-white mb-1">Não entre sozinho</h3>
             <p className="text-sm text-zinc-400">
@@ -55,7 +55,7 @@ export default function AtomicNetwork() {
               encontra alguém.
             </p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-surface2/60 px-4 py-5">
+          <div className="rounded-2xl border border-[#2a303b] bg-[#0f1115] px-4 py-5">
             <p className="text-2xl mb-2">💬</p>
             <h3 className="font-bold text-white mb-1">A frase espera por você</h3>
             <p className="text-sm text-zinc-400">
@@ -65,18 +65,18 @@ export default function AtomicNetwork() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col items-stretch justify-start gap-3 sm:flex-row">
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto text-center rounded-full bg-emerald-500 px-6 py-3 text-base font-bold text-white transition hover:bg-emerald-400"
+            className="w-full sm:w-auto text-left rounded-full bg-[#ffb020] px-6 py-3 text-base font-bold text-white transition "
           >
             Trazer uma pessoa no WhatsApp
           </a>
           <a
             href="#mural"
-            className="w-full sm:w-auto text-center rounded-full border border-white/20 px-6 py-3 text-base font-bold text-white transition hover:bg-white/10"
+            className="w-full sm:w-auto text-left rounded-full border border-[#394150] px-6 py-3 text-base font-bold text-white transition hover:bg-white/10"
           >
             Ver a primeira roda
           </a>
