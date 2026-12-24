@@ -13,7 +13,7 @@ const CHOICES: { choice: IntentChoice; label: string; ctaLabel: string; emoji: s
 const DEFAULT_CTA = 'Encontrar alguém como eu'
 
 export default function Hero({ onSelect }: { onSelect?: (choice: IntentChoice | null) => void }) {
-  const [active, setActive] = useState<IntentChoice | null>(null)
+  const [active, setActive] = useState<IntentChoice | null>('jogar')
   const [searching, setSearching] = useState(false)
 
   function handleClick(choice: IntentChoice) {
@@ -48,7 +48,7 @@ export default function Hero({ onSelect }: { onSelect?: (choice: IntentChoice | 
           <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1.5 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse-ring" />
             <span className="text-xs font-medium text-zinc-300">
-              Sem rótulo. Sem exposição.
+              Primeira roda: quem mudou de cidade · Sem rótulo
             </span>
           </div>
 
@@ -59,7 +59,7 @@ export default function Hero({ onSelect }: { onSelect?: (choice: IntentChoice | 
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-zinc-400 max-w-md mx-auto lg:mx-0">
-            Conte em uma frase, sem mostrar seu nome. Se alguém se reconhecer, vocês conversam só com aceite dos dois.
+            Começamos pequeno, de propósito: uma situação só, duas pessoas bastam. Conte em uma frase, sem mostrar seu nome. Se alguém se reconhecer, vocês conversam só com aceite dos dois.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start gap-3">
