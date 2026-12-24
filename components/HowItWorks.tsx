@@ -2,20 +2,20 @@ const STEPS = [
   {
     emoji: '💬',
     bg: 'bg-violet/15',
-    title: 'Escolha uma situação',
-    text: 'Cidade nova, recomeço, nova fase. Você pode só olhar por enquanto.',
+    title: 'Uma situação só para começar',
+    text: 'A primeira roda é de quem mudou de cidade. Pouca gente, mas na mesma situação.',
   },
   {
     emoji: '🤝',
     bg: 'bg-pink/15',
-    title: 'Deixe uma frase, sem nome',
-    text: 'Exemplo: “Mudei de cidade há 3 meses.” Nada além disso aparece aqui.',
+    title: 'Você não fica esperando exposto',
+    text: 'Deixe uma frase sem nome. Ela fica por 7 dias e você pode sair da página.',
   },
   {
     emoji: '🔒',
     bg: 'bg-emerald/15',
-    title: 'Conversem se os dois quiserem',
-    text: 'Só então o nome aparece, numa sala privada com bloqueio e denúncia.',
+    title: 'Duas pessoas bastam',
+    text: 'Quando alguém disser “eu também”, a conversa abre só com aceite dos dois.',
   },
 ]
 

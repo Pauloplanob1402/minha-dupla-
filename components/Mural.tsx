@@ -226,6 +226,8 @@ export default function Mural() {
     } else {
       setFormMessage('')
       setShowForm(false)
+      setToast('Frase deixada. Você não precisa esperar aqui — se alguém se reconhecer, a conversa abre.')
+      window.setTimeout(() => setToast(null), 6000)
     }
     setPosting(false)
   }
@@ -245,6 +247,8 @@ export default function Mural() {
           {showForm ? '✕ Cancelar' : '+ Deixar uma frase'}
         </button>
       </div>
+
+      <p className="text-sm text-zinc-500 mb-4">Primeira roda: quem mudou de cidade. Outras situações também podem deixar uma frase — começamos pequeno para ninguém entrar num lugar vazio.</p>
 
       {showForm && (
         <form
@@ -288,16 +292,34 @@ export default function Mural() {
             </p>
             <div className="flex flex-col gap-2">
               {[
-                'Mudei de cidade há 3 meses e ainda estou conhecendo o lugar.',
-                'Estou recomeçando e queria trocar ideia com quem também está.',
-                'Nova fase da vida por aqui. Alguém mais?',
+                { choice: 'jogar' as const, text: 'Mudei de cidade há 3 meses e ainda estou conhecendo o lugar.' },
+                { choice: 'estudar' as const, text: 'Estou recomeçando e queria trocar ideia com quem também está.' },
+                { choice: 'projeto' as const, text: 'Nova fase da vida por aqui. Alguém mais?' },
               ].map((example) => (
-                <p key={example} className="text-sm text-zinc-300 bg-surface2/60 border border-white/5 rounded-lg px-3 py-2.5">
-                  <span className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Exemplo · </span>
-                  {example}
-                </p>
+                <div key={example.text} className="flex items-center justify-between gap-3 bg-surface2/60 border border-white/5 rounded-lg px-3 py-2.5">
+                  <p className="text-sm text-zinc-300">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Exemplo · </span>
+                    {example.text}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFormChoice(example.choice)
+                      setFormMessage(example.text)
+                      setShowForm(true)
+                      setToast('Frase pronta. Ajuste do seu jeito e deixe sem nome.')
+                      window.setTimeout(() => setToast(null), 5000)
+                    }}
+                    className="shrink-0 text-xs font-semibold text-violet border border-violet/40 hover:bg-violet/10 rounded-full px-3.5 py-2 transition-colors"
+                  >
+                    Eu também
+                  </button>
+                </div>
               ))}
             </div>
+            <p className="text-xs text-zinc-500 text-center mt-4">
+              Exemplo não é pessoa de verdade. Tocar em “Eu também” só prepara a sua frase.
+            </p>
           </div>
         )}
 
