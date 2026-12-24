@@ -247,8 +247,6 @@ export default function Mural() {
         </button>
       </div>
 
-      <p className="text-sm text-zinc-500 mb-4">Primeira roda: quem mudou de cidade. Outras situações também podem deixar uma frase — começamos pequeno para ninguém entrar num lugar vazio.</p>
-
       {showForm && (
         <form
           onSubmit={postIntention}
@@ -279,16 +277,10 @@ export default function Mural() {
           </button>
         </form>
       )}
-      {showForm && (
-        <p className="text-xs text-zinc-500 mb-4">Sem nome aqui. O nome só aparece na conversa, se os dois aceitarem.</p>
-      )}
 
       <div className="grid gap-4">
         {items.length === 0 && (
           <div>
-            <p className="mb-4 text-base text-zinc-400">
-              Por enquanto, só exemplos de como uma frase pode ser. Você pode só olhar.
-            </p>
             <div className="grid gap-4">
               {[
                 { choice: 'jogar' as const, text: 'Mudei de cidade há 3 meses e ainda estou conhecendo o lugar.' },
@@ -316,9 +308,6 @@ export default function Mural() {
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-sm text-zinc-500">
-              Exemplo não é pessoa de verdade. Tocar em “Eu também” só prepara a sua frase.
-            </p>
           </div>
         )}
 
