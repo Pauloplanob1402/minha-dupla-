@@ -140,56 +140,22 @@ export default function Mural() {
 
     setConnectingId(intention.id)
 
-    // 1. Marca a intenção como "matched" (some do mural pra quem chegar depois)
-    const { error: updateError } = await supabase
-      .from('intentions')
-      .update({ status: 'matched' })
-      .eq('id', intention.id)
-      .eq('status', 'open') // evita corrida: só atualiza se ainda estiver aberta
+    // Aceite numa transação só no banco: fecha a situação, cria a sala
+    // e credita os pontos. Impede duas pessoas aceitarem a mesma situação.
+    const { data: roomId, error: acceptError } = await supabase.rpc('accept_intention', {
+      p_intention_id: intention.id,
+    })
 
-    if (updateError) {
-      console.error('Erro ao topar dupla:', updateError.message)
+    if (acceptError || !roomId) {
+      console.error('Erro ao aceitar situação:', acceptError?.message)
+      setToast('Essa situação já foi aceita por outra pessoa.')
       setConnectingId(null)
       return
     }
-
-    // 2. Cria a sala de conexão (15 min, já com o horário de término calculado no banco)
-    const { data: roomData, error: roomError } = await supabase
-      .from('rooms')
-      .insert({
-        intention_id: intention.id,
-        user_a: intention.user_id,
-        user_b: userId,
-      })
-      .select()
-      .single()
-
-    if (roomError || !roomData) {
-      console.error('Erro ao criar sala:', roomError?.message)
-      setConnectingId(null)
-      return
-    }
-
-    // 3. Credita Vibe Points pros dois lados
-    await supabase.rpc('add_vibe_points', {
-      p_user_id: userId,
-      p_amount: 20,
-      p_reason: 'Disse eu também no mural',
-    })
-    await supabase.rpc('add_vibe_points', {
-      p_user_id: intention.user_id,
-      p_amount: 20,
-      p_reason: 'Conexão formada a partir da sua situação',
-    })
-
-    // 4. Se algum dos dois foi indicado por alguém (Modo Cupido) e essa é
-    // a primeira dupla dele, credita o bônus em dobro pra quem indicou.
-    await supabase.rpc('claim_cupid_bonus', { p_user_id: userId })
-    await supabase.rpc('claim_cupid_bonus', { p_user_id: intention.user_id })
 
     setConnectedId(intention.id)
     setToast('Sala aberta! Te levando pra lá...')
-    setTimeout(() => router.push(`/sala/${roomData.id}`), 900)
+    setTimeout(() => router.push(`/sala/${roomId}`), 900)
   }
 
   async function postIntention(e: FormEvent) {
