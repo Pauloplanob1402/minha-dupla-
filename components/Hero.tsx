@@ -1,19 +1,31 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useAnonAuth } from '@/lib/supabase/useAnonAuth'
+
+// Nudge, sem rótulo: o padrão protege (sem nome, conversa só com aceite
+// dos dois) e o caminho mais fácil é tocar numa frase pronta e ajustar.
+// Nada aqui obriga ninguém a se declarar — a situação fica implícita.
+const STARTERS = [
+  'Mudei de cidade e ainda estou conhecendo o lugar.',
+  'Estou recomeçando e queria trocar ideia com quem também está.',
+  'Nova fase por aqui. Alguém mais?',
+]
 
 export default function Hero() {
   const { userId } = useAnonAuth()
   const [message, setMessage] = useState('')
   const [posting, setPosting] = useState(false)
   const [done, setDone] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   async function submit(e: FormEvent) {
     e.preventDefault()
     if (!userId || !message.trim() || posting) return
     setPosting(true)
+    setFailed(false)
     const supabase = createClient()
     const { error } = await supabase.from('intentions').insert({
       user_id: userId,
@@ -23,11 +35,14 @@ export default function Hero() {
       city: null,
     })
     setPosting(false)
-    if (!error) {
-      setMessage('')
-      setDone(true)
-      document.getElementById('mural')?.scrollIntoView({ behavior: 'smooth' })
+    if (error) {
+      // Retorno na hora: a frase continua no campo, nada se perde.
+      setFailed(true)
+      return
     }
+    setMessage('')
+    setDone(true)
+    document.getElementById('mural')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
@@ -37,12 +52,31 @@ export default function Hero() {
       </h1>
       <form onSubmit={submit} className="mt-8">
         <input
+          ref={inputRef}
           value={message}
-          onChange={(e) => { setMessage(e.target.value); setDone(false) }}
-          placeholder="Mudei de cidade e ainda não tenho com quem sair..."
+          onChange={(e) => { setMessage(e.target.value); setDone(false); setFailed(false) }}
+          placeholder="Uma frase basta..."
+          maxLength={160}
           className="w-full rounded-2xl border border-[#394150] bg-[#171b22] px-5 py-5 text-xl text-white placeholder:text-zinc-500 outline-none focus:border-[#ffb020]"
           autoFocus
         />
+        <div className="mt-3 flex flex-wrap gap-2">
+          {STARTERS.map((starter) => (
+            <button
+              key={starter}
+              type="button"
+              onClick={() => {
+                setMessage(starter)
+                setDone(false)
+                setFailed(false)
+                inputRef.current?.focus()
+              }}
+              className="rounded-full border border-[#394150] bg-[#0f1115] px-4 py-2 text-[15px] font-semibold text-zinc-300"
+            >
+              {starter.split(' e ')[0].replace(/\.$/, '')}
+            </button>
+          ))}
+        </div>
         <button
           type="submit"
           disabled={!userId || posting || !message.trim()}
@@ -51,7 +85,13 @@ export default function Hero() {
           {posting ? 'Deixando...' : done ? 'Frase deixada ✓' : 'Deixar minha frase'}
         </button>
       </form>
-      <p className="mt-3 text-sm text-zinc-500">18+ · sem nome</p>
+      <p aria-live="polite" className="mt-3 min-h-5 text-sm text-zinc-500">
+        {failed
+          ? 'Não foi agora. Sua frase ficou aqui — tente de novo.'
+          : done
+            ? 'Pronto, sem nome. Se alguém se reconhecer, a conversa abre.'
+            : '18+ · sem nome · só conversa se os dois aceitarem'}
+      </p>
     </section>
   )
 }

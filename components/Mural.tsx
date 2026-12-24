@@ -169,22 +169,8 @@ export default function Mural() {
 
     const supabase = createClient()
 
-    // Se essa pessoa nunca postou nada e ainda está com o nome padrão,
-    // pergunta o nome agora — senão ela aparece como "Visitante" pra
-    // sempre na sala e no card de conquista.
-    const { data: myProfile } = await supabase
-      .from('profiles')
-      .select('display_name')
-      .eq('id', userId)
-      .single()
-
-    if (!myProfile?.display_name || myProfile.display_name === 'Visitante') {
-      const typedName = window.prompt('Vocês vão conversar. Como você quer ser chamado na sala?')
-      if (typedName && typedName.trim()) {
-        await supabase.from('profiles').update({ display_name: typedName.trim() }).eq('id', userId)
-      }
-    }
-
+    // Sem pedir nome aqui: o padrão sem nome protege. Se a pessoa
+    // quiser, ela se apresenta depois, já dentro da conversa.
     setConnectingId(intention.id)
 
     // Aceite numa transação só no banco: fecha a situação, cria a sala
@@ -223,6 +209,8 @@ export default function Mural() {
 
     if (error) {
       console.error('Erro ao postar intenção:', error.message)
+      setToast('Não foi agora. Sua frase ficou aqui — tente de novo.')
+      window.setTimeout(() => setToast(null), 6000)
     } else {
       setFormMessage('')
       setShowForm(false)
@@ -265,7 +253,8 @@ export default function Mural() {
           <input
             value={formMessage}
             onChange={(e) => setFormMessage(e.target.value)}
-            placeholder="Mudei de cidade e ainda não tenho com quem sair..."
+            placeholder="Uma frase basta..."
+            maxLength={160}
             className="w-full rounded-2xl border border-[#394150] bg-[#0f1115] px-4 py-4 text-xl text-white placeholder:text-zinc-500"
           />
           <button
@@ -332,6 +321,11 @@ export default function Mural() {
                 </div>
               </div>
 
+              {item.user_id === userId ? (
+                <p className="mt-4 inline-block rounded-full border border-[#394150] px-4 py-2.5 text-base font-bold text-zinc-400">
+                  Sua frase · esperando alguém se reconhecer
+                </p>
+              ) : (
               <button
                 type="button"
                 disabled={isConnecting || isConnected || !userId}
@@ -344,6 +338,7 @@ export default function Mural() {
               >
                 {isConnected ? 'Sala aberta' : isConnecting ? 'Conectando...' : 'Eu também'}
               </button>
+              )}
             </div>
           )
         })}
